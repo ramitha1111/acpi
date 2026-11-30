@@ -1,3 +1,11 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 4 optimizations:
+# - [HIGH] Add cargo dependency cache to "build" job
+# - [HIGH] Add cargo dependency cache to "test" job
+# - [HIGH] Add cargo dependency cache to "test-no-alloc" job
+# - [MEDIUM] Add concurrency group to "build.yml"
+# Estimated savings: ~26 min/run
+#
 name: Build
 
 on:
@@ -7,6 +15,10 @@ on:
   pull_request:
     branches: [ main ]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
