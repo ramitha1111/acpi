@@ -42,6 +42,16 @@ jobs:
         rustup toolchain install --profile minimal --target ${{ matrix.target }} --component llvm-tools nightly
         rustup default nightly
 
+    - name: Cache Cargo dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-
+
     - name: Build crates
       run: cargo build --target $TARGET $FEATURES
 
@@ -55,6 +65,16 @@ jobs:
       run: |
         rustup toolchain install --profile minimal nightly
         rustup default nightly
+
+    - name: Cache Cargo dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-
 
     - name: Install dependencies
       run: sudo apt-get install -y acpica-tools
@@ -76,6 +96,16 @@ jobs:
         rustup toolchain install --profile minimal --component clippy nightly
         rustup default nightly
 
+    - name: Cache Cargo dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-
+
     - name: Run clippy
       run: cargo clippy
 
@@ -92,6 +122,16 @@ jobs:
         run: |
           rustup toolchain install --profile minimal --target x86_64-unknown-none --component llvm-tools nightly
           rustup default nightly
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
 
       - name: Build no alloc test exe
         working-directory: tools/no-alloc-check
